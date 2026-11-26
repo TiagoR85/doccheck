@@ -60,8 +60,18 @@ def instalar(raiz: Path, silencioso: bool = False) -> int:
             texto + ("" if not texto or texto.endswith("\n") else "\n") + LINHA_ATTRS + "\n",
             encoding="utf-8", newline="\n")
 
-    subprocess.run(["git", "config", "core.hooksPath", ".githooks"],
-                   cwd=raiz, capture_output=True, text=True)
+    # Guarda global de hooks (ex.: core.hooksPath em ~/.config/git/hooks, que roda
+    # gitleaks) não pode ser desligada em silêncio: só aponta para o vendor se
+    # ninguém configurou hooksPath ainda.
+    existente = subprocess.run(["git", "config", "--get", "core.hooksPath"],
+                               cwd=raiz, capture_output=True, text=True).stdout.strip()
+    preservado = existente if existente.replace("\\", "/").rstrip("/") not in ("", ".githooks") else ""
+    if not preservado:
+        subprocess.run(["git", "config", "core.hooksPath", ".githooks"],
+                       cwd=raiz, capture_output=True, text=True)
     if not silencioso:
         print(f"instalado em {raiz.name}: .githooks/doccheck + pre-commit")
+        if preservado:
+            print(f"core.hooksPath mantido em {preservado} (nao sobrescrito); para o doccheck "
+                  "rodar junto, chame `.githooks/pre-commit` de dentro do hook existente")
     return 0

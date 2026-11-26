@@ -47,6 +47,38 @@ def test_vendor_ignora_pycache_gerado_pelo_hook(tmp_path):
     assert ".githooks/doccheck/.gitignore" in arquivos
 
 
+def test_install_aponta_hooks_path_quando_vazio(tmp_path, monkeypatch):
+    """Sem core.hooksPath: instalar aponta para o vendor (comportamento de sempre)."""
+    import subprocess
+
+    # Isola o config global da máquina (que pode ter guarda de hooks).
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig-vazio"))
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
+    instalar(tmp_path, silencioso=True)
+
+    valor = subprocess.run(["git", "config", "core.hooksPath"], cwd=tmp_path,
+                           capture_output=True, text=True).stdout.strip()
+    assert valor == ".githooks"
+
+
+def test_install_preserva_hooks_path_global_do_repo(tmp_path, capsys):
+    """core.hooksPath já configurado (ex.: guarda global do usuário) não pode ser
+    sobrescrito — sobrescrever desligaria a guarda em silêncio."""
+    import subprocess
+
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
+    guarda = str(tmp_path / "guarda-global")
+    subprocess.run(["git", "config", "core.hooksPath", guarda], cwd=tmp_path,
+                   check=True, capture_output=True)
+
+    instalar(tmp_path, silencioso=False)
+
+    valor = subprocess.run(["git", "config", "core.hooksPath"], cwd=tmp_path,
+                           capture_output=True, text=True).stdout.strip()
+    assert valor == guarda, valor
+    assert guarda in capsys.readouterr().out
+
+
 def test_install_nao_sobrescreve_local_existente(tmp_path):
     githooks = tmp_path / ".githooks"
     githooks.mkdir()

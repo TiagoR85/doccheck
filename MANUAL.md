@@ -17,6 +17,7 @@ pipx install git+https://github.com/TiagoR85/doccheck.git   # ou: pip install -e
 1. `doccheck init` — cria `.doccheck.json` com a stack detectada (opcional; defaults funcionam).
 2. `doccheck check` — roda as regras no repo atual.
 3. `doccheck install` — vendoriza o pacote em `.githooks/doccheck/` e escreve `.githooks/pre-commit` (ativa `core.hooksPath`); o repo fica self-contained (offline). Repetir o comando para atualizar o vendor.
+   - **`core.hooksPath` já configurado** (local ou global) apontando para outro caminho **não é sobrescrito** — `install` mantém o valor, avisa qual é e como encadear; só aponta para `.githooks` quando não há nada configurado ou o valor já é `.githooks`. Isso preserva guardas globais (ex.: gitleaks em `~/.config/git/hooks`), que normalmente já encadeiam o `.githooks/<hook>` do repo. Para encadear à mão, chame `.githooks/pre-commit` de dentro do hook existente.
 4. `doccheck status <pasta>` — painel de deriva: qual repo tem vendor e em que versão (lê `.githooks/doccheck/__init__.py` de cada repo, sem rede). Sai 1 se houver `atrasado`/`ausente` (serve de gate de release).
 5. `doccheck review` — revisão semântica fora do hook, opt-in (ver comandos).
 

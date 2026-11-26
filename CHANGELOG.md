@@ -3,6 +3,11 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
 versão em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.1] — 2026-11-26
+
+### Corrigido
+- `doccheck install` não sobrescreve mais `core.hooksPath` já configurado: quando o valor não é `.githooks` (ex.: guarda global de hooks com gitleaks), o valor é preservado e o comando avisa qual é e como encadear `.githooks/pre-commit` no hook existente. Antes, a instalação apontava para `.githooks` incondicionalmente e **desligava a guarda global em silêncio** (falha de segurança).
+
 ## [0.5.0] — 2026-11-12
 
 ### Adicionado
