@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doccheck"
-version = "0.2.0"
+version = "0.5.2"
 description = "Verifica se a documentacao e o codigo dizem a mesma coisa"
 readme = "README.md"
 license = { text = "MIT" }

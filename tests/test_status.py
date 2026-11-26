@@ -51,6 +51,12 @@ def test_cli_status_sai_1_quando_ha_atraso(tmp_path, capsys):
     assert "atrasado" in capsys.readouterr().out
 
 
+def test_pyproject_acompanha_a_versao():
+    """Drift 0.2.0 vs tag v0.5.1 passou sem ninguém ver: o metadado tem que bater."""
+    pyproject = (Path(__file__).parent.parent / "pyproject.toml").read_text(encoding="utf-8")
+    assert f'version = "{__version__}"' in pyproject
+
+
 def test_cli_status_sai_0_quando_tudo_em_dia(tmp_path, capsys):
     from doccheck.cli import main
 

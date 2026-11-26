@@ -3,6 +3,11 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
 versão em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.2] — 2026-11-26
+
+### Corrigido
+- Metadado de versão alinhado: `pyproject.toml` declarava `0.2.0` enquanto `doccheck.__version__` e a tag estavam em `0.5.1` (pacote instalado via `pip` anunciava versão errada). Teste `test_pyproject_acompanha_a_versao` barra a divergência entre `pyproject.toml` e `__version__`.
+
 ## [0.5.1] — 2026-11-26
 
 ### Corrigido
